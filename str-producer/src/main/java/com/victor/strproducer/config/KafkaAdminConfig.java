@@ -18,21 +18,15 @@ public class KafkaAdminConfig {
 
     @Bean
     public KafkaAdmin kafkaAdmin() {
-
         var configs = new HashMap<String, Object>();
-
         configs.put(AdminClientConfig.BOOTSTRAP_SERVERS_CONFIG, properties.getBootstrapServers());
-
         return new KafkaAdmin(configs);
-
     }
 
     @Bean
     public KafkaAdmin.NewTopics topics() {
-
         return new KafkaAdmin.NewTopics(
                 TopicBuilder.name("str-topic").partitions(2).replicas(1).build()
         );
     }
-
 }

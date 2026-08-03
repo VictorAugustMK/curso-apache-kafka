@@ -1,0 +1,5 @@
+com\victor\strproducer\StrProducerApplication.class
+com\victor\strproducer\services\StringProducerService.class
+com\victor\strproducer\resoureces\StringProducerResource.class
+com\victor\strproducer\config\StringProducerFactoryConfig.class
+com\victor\strproducer\config\KafkaAdminConfig.class
