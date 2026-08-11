@@ -1,19 +1,25 @@
 package com.victor.strconsumer.listener;
+
 import com.victor.strconsumer.custom.StrConsumerCustomListener;
+import lombok.SneakyThrows;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.kafka.annotation.KafkaListener;
-import org.springframework.kafka.annotation.TopicPartition;
 import org.springframework.stereotype.Component;
+
+import java.util.Objects;
+
 @Log4j2
 @Component
 public class StrConsumerListener {
 
-    @StrConsumerCustomListener(groupId = "group-1")
+    @SneakyThrows
+    @StrConsumerCustomListener(groupId = "create-group")
     public void create(String message) {
         log.info("CREATE ::: Receive message {}", message);
+        throw new IllegalAccessException("EXCEPTION ...");
     }
 
-    @StrConsumerCustomListener(groupId = "group-1")
+    @StrConsumerCustomListener(groupId = "log-group")
     public void log(String message) {
         log.info("LOG ::: Receive message {}", message);
     }
