@@ -20,7 +20,7 @@ public class PaymentServiceImpl  implements PaymenteService {
     @SneakyThrows
     @Override
     public void sendPayment(final Payment payment) {
-        log.info("Pagamento recebido {} ", payment);
+        log.info("Pagamento recebido  {} ", payment);
         Thread.sleep(1000);
 
         log.info("Enviando pagamento...");
