@@ -1,7 +1,7 @@
 server:
-  port: 8001
+  port: 8000
 
 spring:
   kafka:
     producer:
-      bootstrap-servers: localhost:29092
+      bootstrap-servers: localhost:9092

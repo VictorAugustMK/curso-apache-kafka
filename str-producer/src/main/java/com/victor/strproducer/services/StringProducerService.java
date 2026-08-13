@@ -12,19 +12,15 @@ public class StringProducerService {
 
     private final KafkaTemplate<String, String>kafkaTemplate;
 
-    public void seedMessage(String message){
-
-        kafkaTemplate.send("str-topic", message).whenComplete((result, ex) -> {
-            if (ex != null) {
-                log.error("Error send message", ex);
-            } else {
-                log.info("Send message with success {}", message);
-                log.info("Partition {}, Offset {}",
-                        result.getRecordMetadata().partition(),
-                        result.getRecordMetadata().offset());
-            }
-        });
-
+    public void seedMessage(String message) {
+        log.info("Send message {}", message);
+        kafkaTemplate.send("str-topic", message);
     }
 
+
+
+
+
 }
+
+
